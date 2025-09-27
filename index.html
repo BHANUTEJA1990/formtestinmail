@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Form</title>
+</head>
+
+<body>
+    <h2>Contact Form</h2>
+    <form id="contact-form">
+        <label>Name:</label>
+        <input type="text" name="name" required><br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required><br><br>
+
+        <label>Message:</label><br>
+        <textarea name="message" rows="5" required></textarea><br><br>
+
+        <button type="submit">Send</button>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        (function () {
+            emailjs.init("1xalb9ETDu8V7iHZL"); // Replace with your EmailJS user ID
+        })();
+
+        document.getElementById('contact-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            emailjs.sendForm('service_df4slgn', 'template_9lck74a', this)
+                .then(function () {
+                    alert('Email sent successfully!');
+                }, function (error) {
+                    alert('Failed to send email: ' + JSON.stringify(error));
+                });
+        });
+    </script>
+</body>
+
+</html>
